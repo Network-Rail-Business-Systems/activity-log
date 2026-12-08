@@ -43,9 +43,11 @@ The Activity Log requires the [GOVUK Laravel Forms Route Macro](https://github.c
 A Route Macro is provided to handle the Controller routing
 
 # Configuration
-|   Option   | Type  |         Default         |           Usage         |
-| -----------| ----  | ------------------------| ------------------------|
-| user_model | model | App\Models\User:: class | Set the User Model to use
+| Option         | Type   | Default                 | Usage                                 |
+|----------------|--------|-------------------------|---------------------------------------|
+| user_model     | model  | App\Models\User:: class | Set the User Model to use             |
+| layout.name    | string | null                    | Blade view to extend when rendering   |
+| layout.section | string | null                    | Layout section to render content into |
 
-
+The optional `layout` configuration options only apply to the Bulma and Bootstrap templates.
 

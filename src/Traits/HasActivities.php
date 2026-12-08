@@ -21,11 +21,29 @@ trait HasActivities
                 ->paginate(10),
         );
 
-        return GovukPage::custom("Activity log of {$this->label()}", 'govuk-activity-log::activity', [])
-            ->setBack($this->backRoute())
-            ->with('activities', $activities->toArray(request()))
-            ->with('pagination', $activities->resource->toArray())
-            ->with('showSubject', false)
-            ->with('subject', $this);
+        $template = config('govuk-activity-log.template');
+        $title = "Activity log of {$this->label()}";
+
+        if ($template === 'govuk') {
+            return GovukPage::custom(
+                $title,
+                'govuk-activity-log::activity',
+                [],
+            )
+                ->setBack($this->backRoute())
+                ->with('activities', $activities->toArray(request()))
+                ->with('pagination', $activities->resource->toArray())
+                ->with('showSubject', false)
+                ->with('subject', $this);
+        }
+
+        return view('govuk-activity-log::activity', [
+            'title' => $title,
+            'back' => $this->backRoute(),
+            'activities' => $activities->toArray(request()),
+            'pagination' => $activities->resource->toArray(),
+            'showSubject' => false,
+            'subject' => $this,
+        ]);
     }
 }
