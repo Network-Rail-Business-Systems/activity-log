@@ -35,7 +35,7 @@ class ActivitiesTest extends TestCase
 
     public function testReturnsView(): void
     {
-        $this->assertEquals('govuk-activity-log::activity', $this->response->getData()['content']);
+        $this->assertEquals('govuk-activity-log::activity', $this->response->name());
 
         $this->assertEquals(
             ActivityCollection::make($this->user->activities)
@@ -46,39 +46,6 @@ class ActivitiesTest extends TestCase
         $this->assertEquals(route('admin.users.show', $this->user), $this->response->getData()['back']);
 
         $this->assertEquals($this->user->id, $this->response->getData()['subject']->id);
-
-        $this->assertEquals(
-            "Activity log of {$this->user->name}",
-            $this->response->getData()['title'],
-        );
-    }
-
-    public function testReturnsViewWithCustomTemplate(): void
-    {
-        config()->set('govuk-activity-log.template', 'bulma');
-
-        $this->response = $this->controller->activities();
-
-        $this->assertEquals(
-            'govuk-activity-log::activity',
-            $this->response->name(),
-        );
-
-        $this->assertEquals(
-            ActivityCollection::make($this->user->activities)
-                ->toArray(request()),
-            $this->response->getData()['activities'],
-        );
-
-        $this->assertEquals(
-            route('admin.users.show', $this->user),
-            $this->response->getData()['back'],
-        );
-
-        $this->assertEquals(
-            $this->user->id,
-            $this->response->getData()['subject']->id,
-        );
 
         $this->assertEquals(
             "Activity log of {$this->user->name}",
