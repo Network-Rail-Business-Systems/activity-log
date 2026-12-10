@@ -30,11 +30,11 @@ class ActivityLogServiceProvider extends ServiceProvider
 
         $this->publishes([
             __DIR__ . '/govuk-activity-log.php' => config_path('govuk-activity-log.php'),
-        ], 'govuk-activity-log');
+        ], 'config');
 
         $this->publishes([
             __DIR__ . '/Views/' . $template => resource_path('views/vendor/activity-log'),
-        ], 'activity-log-views');
+        ], 'views');
     }
 
     protected function bootRoutes(): void
@@ -61,10 +61,9 @@ class ActivityLogServiceProvider extends ServiceProvider
     protected function bootViews(): void
     {
         $template = config('govuk-activity-log.template') ?? 'govuk';
-        $path = __DIR__ . '/Views/' . $template;
 
         $this->loadViewsFrom(
-            $path,
+            __DIR__ . '/Views/' . $template,
             'activity-log',
         );
     }

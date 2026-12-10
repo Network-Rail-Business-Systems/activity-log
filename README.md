@@ -19,12 +19,12 @@ Via Composer: `composer require networkrailbusinesssystems/activity-log`
 All required files can be published with the command:
 `php artisan vendor:publish --provider="NetworkRailBusinessSystems\ActivityLog\ActivityLogServiceProvider" --tag="activity-log"`
 
-### govuk-activity-log 
+### config 
 This tag will publish the config:
 * /govuk-activity-log.php
 
-### govuk-activity-log-views
-This tag will publish the blade view for the selected template:
+### views
+This tag will publish the blade views for the selected template:
 
 * /Views/<template>/activity.blade.php
 
@@ -46,10 +46,10 @@ A Route Macro is provided to handle the Controller routing
 # Configuration
 | Option         | Type   | Default                 | Usage                                              |
 |----------------|--------|-------------------------|----------------------------------------------------|
-| user_model     | model  | App\Models\User:: class | Set the User Model to use                          |
 | layout.name    | string | null                    | Blade view to extend when rendering                |
 | layout.section | string | null                    | Layout section to render content into              |
 | template       | string | govuk                   | Set the layout to use (bootstrap, bulma, or govuk) | 
+| user_model     | model  | App\Models\User:: class | Set the User Model to use                          |
 
 The optional `layout` configuration options only apply to the Bulma and Bootstrap templates.
 
