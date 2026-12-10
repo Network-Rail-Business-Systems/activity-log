@@ -1,4 +1,4 @@
-<x-govuk-activity-log::layout>
+<x-activity-log::layout>
     <div class="col-12">
         <h1 class="mb-3">{{ $title }}</h1>
     </div>
@@ -63,4 +63,4 @@
             @endif
         </div>
     </div>
-</x-govuk-activity-log::layout>
+</x-activity-log::layout>

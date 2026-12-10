@@ -24,8 +24,9 @@ This tag will publish the config:
 * /govuk-activity-log.php
 
 ### govuk-activity-log-views
-This tag will publish the blade view:
-* /Views/activity.blade.php
+This tag will publish the blade view for the selected template:
+
+* /Views/<template>/activity.blade.php
 
 ## Set-up
 In your web.php (or your standard route file) add the lines:  
@@ -43,11 +44,12 @@ The Activity Log requires the [GOVUK Laravel Forms Route Macro](https://github.c
 A Route Macro is provided to handle the Controller routing
 
 # Configuration
-| Option         | Type   | Default                 | Usage                                 |
-|----------------|--------|-------------------------|---------------------------------------|
-| user_model     | model  | App\Models\User:: class | Set the User Model to use             |
-| layout.name    | string | null                    | Blade view to extend when rendering   |
-| layout.section | string | null                    | Layout section to render content into |
+| Option         | Type   | Default                 | Usage                                              |
+|----------------|--------|-------------------------|----------------------------------------------------|
+| user_model     | model  | App\Models\User:: class | Set the User Model to use                          |
+| layout.name    | string | null                    | Blade view to extend when rendering                |
+| layout.section | string | null                    | Layout section to render content into              |
+| template       | string | govuk                   | Set the layout to use (bootstrap, bulma, or govuk) | 
 
 The optional `layout` configuration options only apply to the Bulma and Bootstrap templates.
 

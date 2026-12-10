@@ -33,8 +33,8 @@ class ActivityLogServiceProvider extends ServiceProvider
         ], 'govuk-activity-log');
 
         $this->publishes([
-            __DIR__ . '/Views/' . $template => resource_path('views/vendor/govuk-activity-log'),
-        ], 'govuk-activity-log-views');
+            __DIR__ . '/Views/' . $template => resource_path('views/vendor/activity-log'),
+        ], 'activity-log-views');
     }
 
     protected function bootRoutes(): void
@@ -65,7 +65,7 @@ class ActivityLogServiceProvider extends ServiceProvider
 
         $this->loadViewsFrom(
             $path,
-            'govuk-activity-log',
+            'activity-log',
         );
     }
 }

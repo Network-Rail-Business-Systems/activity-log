@@ -20,7 +20,7 @@ trait HasActions
                 ->paginate(10),
         )->showSubject();
 
-        return view('govuk-activity-log::activity', [
+        return view('activity-log::activity', [
             'title' => "Activities performed by {$this->label()}",
             'back' => $this->backRoute(),
             'activities' => $actions->toArray(request()),
