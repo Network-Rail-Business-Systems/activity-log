@@ -37,7 +37,7 @@ class ActionsTest extends TestCase
     {
         $this->response = $this->controller->actions();
 
-        $this->assertEquals('govuk-activity-log::activity', $this->response->getData()['content']);
+        $this->assertEquals('activity-log::activity', $this->response->name());
 
         $this->assertEquals(
             ActivityCollection::make($this->user->actions)

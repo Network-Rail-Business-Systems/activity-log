@@ -2,7 +2,6 @@
 
 namespace NetworkRailBusinessSystems\ActivityLog\Traits;
 
-use AnthonyEdmonds\GovukLaravel\Helpers\GovukPage;
 use Illuminate\Contracts\View\View;
 use NetworkRailBusinessSystems\ActivityLog\ActivityCollection;
 use NetworkRailBusinessSystems\ActivityLog\Interfaces\Actioner;
@@ -21,11 +20,13 @@ trait HasActions
                 ->paginate(10),
         )->showSubject();
 
-        return GovukPage::custom("Activities performed by {$this->label()}", 'govuk-activity-log::activity', [])
-            ->setBack($this->backRoute())
-            ->with('activities', $actions->toArray(request()))
-            ->with('pagination', $actions->resource->toArray())
-            ->with('showSubject', true)
-            ->with('subject', $this);
+        return view('activity-log::activity', [
+            'title' => "Activities performed by {$this->label()}",
+            'back' => $this->backRoute(),
+            'activities' => $actions->toArray(request()),
+            'pagination' => $actions->resource->toArray(),
+            'showSubject' => true,
+            'subject' => $this,
+        ]);
     }
 }

@@ -35,7 +35,7 @@ class ActivitiesTest extends TestCase
 
     public function testReturnsView(): void
     {
-        $this->assertEquals('govuk-activity-log::activity', $this->response->getData()['content']);
+        $this->assertEquals('activity-log::activity', $this->response->name());
 
         $this->assertEquals(
             ActivityCollection::make($this->user->activities)
